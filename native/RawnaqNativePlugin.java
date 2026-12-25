@@ -12,17 +12,36 @@ import java.util.concurrent.Executor;
 @CapacitorPlugin(name="RawnaqNative", permissions={
   @Permission(alias="images", strings={Manifest.permission.READ_MEDIA_IMAGES}),
   @Permission(alias="video", strings={Manifest.permission.READ_MEDIA_VIDEO}),
+  @Permission(alias="selected", strings={"android.permission.READ_MEDIA_VISUAL_USER_SELECTED"}),
   @Permission(alias="storage", strings={Manifest.permission.READ_EXTERNAL_STORAGE})
 })
 public class RawnaqNativePlugin extends Plugin {
   @PluginMethod public void getMedia(PluginCall call){
-    String alias = Build.VERSION.SDK_INT>=33 ? "images" : "storage";
-    if(getPermissionState(alias)!=com.getcapacitor.PermissionState.GRANTED){
-      requestPermissionForAlias(alias, call, "mediaPerms"); return;
+    if(!hasMediaPermission()){
+      String[] aliases = Build.VERSION.SDK_INT>=34
+        ? new String[]{"images","video","selected"} : new String[]{"images","video"};
+      if(Build.VERSION.SDK_INT>=33) requestPermissionForAliases(aliases, call, "mediaPerms");
+      else requestPermissionForAlias("storage", call, "mediaPerms");
+      return;
     }
     loadMedia(call);
   }
-  @PermissionCallback private void mediaPerms(PluginCall call){ loadMedia(call); }
+  private boolean hasMediaPermission(){
+    if(Build.VERSION.SDK_INT>=34){
+      return getPermissionState("images")==com.getcapacitor.PermissionState.GRANTED ||
+        getPermissionState("video")==com.getcapacitor.PermissionState.GRANTED ||
+        getPermissionState("selected")==com.getcapacitor.PermissionState.GRANTED;
+    }
+    if(Build.VERSION.SDK_INT>=33){
+      return getPermissionState("images")==com.getcapacitor.PermissionState.GRANTED ||
+        getPermissionState("video")==com.getcapacitor.PermissionState.GRANTED;
+    }
+    return getPermissionState("storage")==com.getcapacitor.PermissionState.GRANTED;
+  }
+  @PermissionCallback private void mediaPerms(PluginCall call){
+    if(hasMediaPermission()) loadMedia(call);
+    else call.reject("صلاحية الوصول إلى الصور والفيديوهات غير ممنوحة");
+  }
   private void loadMedia(PluginCall call){
     int limit = call.getInt("limit", 500);
     JSArray items = new JSArray();

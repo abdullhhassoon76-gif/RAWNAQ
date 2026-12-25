@@ -15,6 +15,7 @@ if(!code.includes("RawnaqNativePlugin")){
 let man=path.join(root,"AndroidManifest.xml"); let m=fs.readFileSync(man,"utf8");
 const perms=`<uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
 <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"/>
+<uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED"/>
 <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
 <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
 <uses-permission android:name="android.permission.CAMERA"/>`;
@@ -23,6 +24,8 @@ m=m.replace(/android:label="[^"]*"/,'android:label="رَوْنَق RAWNAQ"');
 fs.writeFileSync(man,m);
 // Biometric dependency
 let gradle="android/app/build.gradle"; let g=fs.readFileSync(gradle,"utf8");
+g=g.replace(/versionName\s+"[^"]*"/, 'versionName "12.0.0"');
+g=g.replace(/versionCode\s+\d+/, "versionCode 12");
 if(!g.includes("androidx.biometric")) g=g.replace(/dependencies \{/,'dependencies {\n    implementation "androidx.biometric:biometric:1.1.0"');
 fs.writeFileSync(gradle,g);
 console.log("Android native layer applied");

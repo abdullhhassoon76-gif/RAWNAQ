@@ -3,15 +3,14 @@
 تحويل نفس مشروع الويب (React+Vite) إلى Android حقيقي عبر Capacitor.
 الملفات مضمّنة محليًا داخل APK، بدون رابط موقع وبدون متصفح.
 
-## الحصول على APK (بدون كمبيوتر)
-1. أنشئ مستودعًا جديدًا في GitHub وارفع محتويات هذا المجلد.
-2. افتح تبويب Actions واختر Build RAWNAQ APK ثم Run workflow.
-3. بعد نجاح البناء حمّل Artifact باسم RAWNAQ-12.0 وبداخله RAWNAQ-12.0.apk.
-4. ثبّته على جوالك (اسم الحزمة com.rawnaq.gallery).
+## الحصول على APK
+1. ادفع التغييرات إلى GitHub أو شغّل Build RAWNAQ APK من تبويب Actions.
+2. بعد نجاح البناء حمّل Artifact باسم `RAWNAQ-12.0`.
+3. ثبّت ملف `RAWNAQ-12.0.apk` على جهاز Android (اسم الحزمة `com.rawnaq.gallery`).
 
 ## أو محليًا
-npm install && npm run build && npx cap add android && node scripts/apply-android.mjs && npx cap sync android
-ثم افتح مجلد android في Android Studio وابنِ APK.
+npm ci && npm run build && npx cap add android && node scripts/apply-android.mjs && npx cap sync android
+ثم نفّذ `cd android && ./gradlew assembleDebug`؛ يوجد APK في `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 ## المربوط أصليًا
 - صور وفيديوهات الجهاز عبر MediaStore (زر: صوري وفيديوهاتي) مع الصلاحيات

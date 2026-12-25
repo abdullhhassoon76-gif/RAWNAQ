@@ -12,14 +12,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - run: npm install
+      - run: npm ci
       - run: npm run build
       - run: npx cap add android
-      - run: |
-          mkdir -p scripts native
-          cp apply-android.mjs scripts/
-          cp RawnaqNativePlugin.java native/
-          node scripts/apply-android.mjs
+      - run: node scripts/apply-android.mjs
       - run: npx cap sync android
       - name: Build APK
         working-directory: android
@@ -29,3 +25,4 @@ jobs:
         with:
           name: RAWNAQ-12.0
           path: RAWNAQ-12.0.apk
+          if-no-files-found: error

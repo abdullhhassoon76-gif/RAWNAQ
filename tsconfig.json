@@ -4,6 +4,9 @@
     "jsx": "react-jsx",
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "types": [
+      "vite/client"
+    ],
     "strict": false,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
